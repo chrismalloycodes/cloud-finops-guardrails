@@ -28,7 +28,6 @@ go run ./cmd/finops-audit --input fixtures/sample-inventory.json --out-dir repor
 
 ## Sample Report Output (`savings-report.md`)
 
-```markdown
 # Cloud FinOps Savings & Tagging Report
 
 ## Summary
@@ -54,7 +53,6 @@ go run ./cmd/finops-audit --input fixtures/sample-inventory.json --out-dir repor
 - **Type / Region:** `node_pool` / `us-east-1`
 - **Estimated Monthly Savings:** $72.00
 - **Reasons:** potentially oversized node pool ($180.00/mo, idle 9 days); missing required tags: cost-center
-```
 
 ## Repository Structure
 

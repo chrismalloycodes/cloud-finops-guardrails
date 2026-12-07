@@ -1,0 +1,35 @@
+name: Validate FinOps Guardrails CLI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test-and-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.22"
+          cache-dependency-path: go.mod
+
+      - name: Vet and run unit tests with race detector
+        run: |
+          go vet ./...
+          go test -race -v ./...
+
+      - name: Run sample fixture audit and upload artifacts
+        run: |
+          go run ./cmd/finops-audit --input fixtures/sample-inventory.json --out-dir /tmp/finops-reports
+          cat /tmp/finops-reports/savings-report.md
+          test -s /tmp/finops-reports/savings-report.json
+
+      - name: Upload generated savings reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: finops-savings-reports
+          path: /tmp/finops-reports/

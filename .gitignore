@@ -1,0 +1,10 @@
+*.exe
+*.test
+*.out
+coverage.out
+vendor/
+reports/
+.DS_Store
+.env
+.env.*
+!.env.example

@@ -1,0 +1,41 @@
+[
+  {
+    "id": "vol-0987654321fedcba0",
+    "name": "app-data-ebs-orphaned",
+    "kind": "ebs_volume",
+    "region": "us-east-1",
+    "monthlyCostUsd": 48.00,
+    "attached": false,
+    "idleDays": 21,
+    "tags": {
+      "env": "staging"
+    }
+  },
+  {
+    "id": "elb-idle-alb-01",
+    "name": "legacy-ingress-alb",
+    "kind": "load_balancer",
+    "region": "us-east-1",
+    "monthlyCostUsd": 65.50,
+    "attached": true,
+    "idleDays": 14,
+    "tags": {
+      "env": "prod",
+      "owner": "platform",
+      "cost-center": "cc-104"
+    }
+  },
+  {
+    "id": "nodepool-oversized-dev",
+    "name": "dev-compute-pool",
+    "kind": "node_pool",
+    "region": "us-east-1",
+    "monthlyCostUsd": 180.00,
+    "attached": true,
+    "idleDays": 9,
+    "tags": {
+      "env": "dev",
+      "owner": "chris"
+    }
+  }
+]

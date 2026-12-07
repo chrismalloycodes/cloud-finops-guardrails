@@ -28,7 +28,7 @@ go run ./cmd/finops-audit --input fixtures/sample-inventory.json --out-dir repor
 
 ## Sample Report Output (`savings-report.md`)
 
-# Cloud FinOps Savings & Tagging Report
+## Cloud FinOps Savings & Tagging Report
 
 ## Summary
 
